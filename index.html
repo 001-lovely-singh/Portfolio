@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Love Kumar, Computer Science student and Android developer.">
 <style>body{margin:0}img{max-width:100%}</style>
@@ -92,6 +93,7 @@ h2.under::after{content:"";display:block;width:120px;height:4px;border-radius:4p
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;text-align:left}.flinks{display:flex;gap:22px}.flinks a{text-decoration:none;color:var(--muted)}
 @media(max-width:860px){.plugs{grid-template-columns:1fr 1fr}.plug{padding:0}.p6{grid-column:1/-1}}
 @media(max-width:700px){.navwrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.touch{grid-template-columns:1fr}}
+.touch{display:block;max-width:900px}.infos{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 44px}#copy{flex-basis:auto;margin-top:0}.infos::after{content:"";order:1;flex-basis:100%;height:0}#copy{order:2}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -110,7 +112,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 <section id="skills"><h2>Skills</h2><div class="two skills"><div class="card"><h3>Languages</h3><div class="chips"><span>Java</span><span>Kotlin</span><span>C++</span><span>Python</span></div></div><div class="card"><h3>Android development</h3><div class="chips"><span>Android SDK</span><span>WebView</span><span>On-screen game controls</span><span>Controller and keyboard input</span><span>File and ZIP handling</span><span>Save management</span><span>Google AdMob</span><span>Firebase</span></div></div><div class="card"><h3>Plugin development (Any Play)</h3><div class="chips"><span>Plugin architecture</span><span>Companion apps</span><span>Ren'Py 7 and 8</span><span>RPG Maker MV/MZ and RGSS</span><span>Godot 3 and 4</span><span>Unity</span><span>Wolf RPG</span><span>HTML5/WebGL builds</span></div></div><div class="card"><h3>Release and support</h3><div class="chips"><span>Git</span><span>GitHub Releases</span><span>GitHub Actions</span><span>Debugging</span><span>Compatibility fixes</span><span>Discord community support</span></div></div><div class="card"><h3>Tools and databases</h3><div class="chips"><span>Android Studio</span><span>IntelliJ IDEA</span><span>VS Code</span><span>Postman</span><span>MySQL</span><span>MongoDB</span></div></div><div class="card"><h3>Core concepts</h3><div class="chips"><span>Data Structures and Algorithms</span><span>OOP</span><span>DBMS</span><span>Operating Systems</span><span>UI Design</span></div></div></div></section>
 <section id="contact"><h2 class="under">Get In Touch</h2><p class="hint">Have an internship or a project in mind? My inbox is always open.</p>
 <div class="touch"><div class="infos"><a class="info" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lovekumar90274@gmail.com"><i>@</i><span><small>Email</small><b><span id="mail">lovekumar90274@gmail.com</span></b></span></a><a class="info" href="https://github.com/001-lovely-singh"><i>GH</i><span><small>GitHub</small><b>001-lovely-singh</b></span></a><a class="info" href="https://www.linkedin.com/in/love-kumar-76b111327"><i>in</i><span><small>LinkedIn</small><b>Connect with me</b></span></a><button class="btn" id="copy" type="button">Copy email</button></div>
-<form class="card" id="form"><input id="fname" name="name" placeholder="Your Name" aria-label="Your name" required><input id="femail" name="email" type="email" placeholder="Your Email" aria-label="Your email" required><textarea id="fmsg" name="message" rows="4" placeholder="Your Message" aria-label="Your message" required></textarea><button class="btn main" type="submit">Send Message</button><p id="note" role="status"></p></form></div></section>
+</div></section>
 <footer><div><b>Love Kumar</b><br>© 2026. All rights reserved.</div><div class="flinks"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><a class="btn" href="#top">↑ Top</a></footer>
 </div>
 <script>
@@ -139,13 +141,7 @@ function oldCopy(){var t=document.createElement('textarea');t.value=TO;t.style.p
 function say(m){c.textContent=m;clearTimeout(timer);timer=setTimeout(function(){c.textContent='Copy email';getSelection().removeAllRanges()},2500)}
 function fail(){if(oldCopy())return say('Copied ✓');var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);say('Press Ctrl+C to copy')}
 c.addEventListener('click',function(){try{navigator.clipboard.writeText(TO).then(function(){say('Copied ✓')},fail)}catch(e){fail()}});
-var f=document.getElementById('form'),note=document.getElementById('note'),btn=f.querySelector('[type=submit]');
-f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);d.append('_subject','Portfolio message from '+d.get('name'));
-var q='subject='+encodeURIComponent(d.get('_subject'))+'&body='+encodeURIComponent(d.get('message')+'\n\nReply to: '+d.get('email'));
-btn.disabled=true;note.textContent='Sending…';
-fetch(ENDPOINT,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;f.reset();note.textContent='Message sent ✓'})
-.catch(function(){note.innerHTML='Message not sent. Send it with <a target="_blank" rel="noopener">Gmail</a> or your <a>email app</a>.';var a=note.querySelectorAll('a');a[0].href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&'+q;a[1].href='mailto:'+TO+'?'+q})
-.then(function(){btn.disabled=false})})})();
+})();
 </script>
 </body>
 </html>
