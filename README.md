@@ -11,7 +11,7 @@ Personal portfolio of **Love Kumar**, Computer Science undergraduate and Android
 - Hover to preview project details, click or tap to lock them open
 - Animated hero, skill ticker and scroll reveals
 - Responsive layout for desktop and mobile
-- Contact form that sends messages by email
+- Contact links with one-click email copy
 
 ## Projects shown
 
@@ -25,7 +25,6 @@ Personal portfolio of **Love Kumar**, Computer Science undergraduate and Android
 
 - HTML, CSS and vanilla JavaScript in a single `index.html`
 - [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) from Google Fonts
-- [FormSubmit](https://formsubmit.co) for the contact form
 - GitHub Pages for hosting
 
 No build step or dependencies to install.
