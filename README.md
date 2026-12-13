@@ -17,7 +17,7 @@ Personal portfolio of **Love Kumar**, Computer Science undergraduate and Android
 
 | Project | About |
 |---|---|
-| [Any Play](https://001-lovely-singh.github.io/) | Android player for your own PC game files, extended through plugins for Ren'Py, RGSS, Godot, Unity and Wolf RPG |
+| [Any Play](https://001-lovely-singh.github.io/) | Android player for your own PC game files, extended through plugins for Ren'Py, RGSS, Godot (3, 4 and 4.7), Unity and Wolf RPG |
 | [Expense Tracker AI](https://github.com/001-lovely-singh/Expense-Tracker-AI) | Android expense tracking app with Firebase and AI insights |
 | [CheckUp+](https://github.com/001-lovely-singh/Disease-Detection-API) | Symptom-based disease prediction app using machine learning |
 
